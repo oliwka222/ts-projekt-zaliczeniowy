@@ -1,0 +1,373 @@
+{
+  "id": "ts-podstawy",
+  "tytul": "TypeScript – podstawy",
+  "opis": "Konfiguracja kompilatora, typy, interfejsy, klasy i moduły.",
+  "ustawienia": {
+    "losujPytania": true,
+    "losujOdpowiedzi": false,
+    "limitCzasuSek": 45,
+    "progZaliczenia": 60
+  },
+  "pytania": [
+    {
+      "id": 1,
+      "tresc": "Która opcja kompilatora włącza komplet ścisłych sprawdzeń?",
+      "odpowiedzi": [
+        "noImplicitAny",
+        "strict",
+        "strictNullChecks",
+        "alwaysStrict"
+      ],
+      "poprawna": 1,
+      "kategoria": "konfiguracja"
+    },
+    {
+      "id": 2,
+      "tresc": "Który typ oznacza wartość, która nigdy nie występuje (np. funkcja zawsze rzucająca wyjątek)?",
+      "odpowiedzi": [
+        "void",
+        "unknown",
+        "null",
+        "never"
+      ],
+      "poprawna": 3,
+      "kategoria": "typy"
+    },
+    {
+      "id": 3,
+      "tresc": "Które słowo kluczowe deklaruje stałą, której nie można ponownie przypisać?",
+      "odpowiedzi": [
+        "let",
+        "var",
+        "const",
+        "static"
+      ],
+      "poprawna": 2,
+      "kategoria": "typy"
+    },
+    {
+      "id": 4,
+      "tresc": "Jak zapisać typ tablicy liczb?",
+      "odpowiedzi": [
+        "number[]",
+        "array<number>",
+        "[number]",
+        "numbers"
+      ],
+      "poprawna": 0,
+      "kategoria": "typy"
+    },
+    {
+      "id": 5,
+      "tresc": "Który typ jest bezpieczniejszą alternatywą dla any i wymaga zawężenia przed użyciem?",
+      "odpowiedzi": [
+        "object",
+        "unknown",
+        "void",
+        "never"
+      ],
+      "poprawna": 1,
+      "kategoria": "typy"
+    },
+    {
+      "id": 6,
+      "tresc": "Co robi modyfikator readonly przy polu interfejsu?",
+      "odpowiedzi": [
+        "Ukrywa pole przed innymi klasami",
+        "Czyni pole opcjonalnym",
+        "Zabrania zmiany pola po utworzeniu obiektu",
+        "Usuwa pole podczas kompilacji"
+      ],
+      "poprawna": 2,
+      "kategoria": "interfejsy"
+    },
+    {
+      "id": 7,
+      "tresc": "Jak oznaczyć pole opcjonalne w interfejsie?",
+      "odpowiedzi": [
+        "pole!: string",
+        "pole?: string",
+        "pole: string?",
+        "?pole: string"
+      ],
+      "poprawna": 1,
+      "kategoria": "interfejsy"
+    },
+    {
+      "id": 8,
+      "tresc": "Który typ narzędziowy czyni wszystkie pola typu T opcjonalnymi?",
+      "odpowiedzi": [
+        "Required<T>",
+        "Readonly<T>",
+        "Pick<T, K>",
+        "Partial<T>"
+      ],
+      "poprawna": 3,
+      "kategoria": "typy"
+    },
+    {
+      "id": 9,
+      "tresc": "Który typ narzędziowy tworzy typ z pominięciem wskazanych pól?",
+      "odpowiedzi": [
+        "Omit<T, K>",
+        "Exclude<T, K>",
+        "Remove<T, K>",
+        "Without<T, K>"
+      ],
+      "poprawna": 0,
+      "kategoria": "typy"
+    },
+    {
+      "id": 10,
+      "tresc": "Którego słowa kluczowego używamy do dziedziczenia po innej klasie?",
+      "odpowiedzi": [
+        "implements",
+        "super",
+        "extends",
+        "inherits"
+      ],
+      "poprawna": 2,
+      "kategoria": "klasy"
+    },
+    {
+      "id": 11,
+      "tresc": "Którego słowa kluczowego używamy, by klasa zaimplementowała interfejs?",
+      "odpowiedzi": [
+        "extends",
+        "implements",
+        "uses",
+        "interface"
+      ],
+      "poprawna": 1,
+      "kategoria": "klasy"
+    },
+    {
+      "id": 12,
+      "tresc": "Który modyfikator dostępu ogranicza dostęp do składnika wyłącznie do wnętrza klasy?",
+      "odpowiedzi": [
+        "private",
+        "public",
+        "protected",
+        "readonly"
+      ],
+      "poprawna": 0,
+      "kategoria": "klasy"
+    },
+    {
+      "id": 13,
+      "tresc": "Który modyfikator pozwala na dostęp w klasie i klasach pochodnych, ale nie z zewnątrz?",
+      "odpowiedzi": [
+        "private",
+        "protected",
+        "public",
+        "internal"
+      ],
+      "poprawna": 1,
+      "kategoria": "klasy"
+    },
+    {
+      "id": 14,
+      "tresc": "Czego NIE można zrobić z klasą abstrakcyjną?",
+      "odpowiedzi": [
+        "Dziedziczyć po niej",
+        "Dodać do niej metod",
+        "Wyeksportować jej",
+        "Utworzyć jej instancji operatorem new"
+      ],
+      "poprawna": 3,
+      "kategoria": "klasy"
+    },
+    {
+      "id": 15,
+      "tresc": "Co oznacza słowo override przy metodzie klasy pochodnej?",
+      "odpowiedzi": [
+        "Ukrywa metodę przed innymi klasami",
+        "Jawnie oznacza nadpisanie metody klasy bazowej",
+        "Zamienia metodę na statyczną",
+        "Blokuje dalsze dziedziczenie"
+      ],
+      "poprawna": 1,
+      "kategoria": "klasy"
+    },
+    {
+      "id": 16,
+      "tresc": "Jak wyeksportować funkcję z modułu, aby można ją było zaimportować po nazwie?",
+      "odpowiedzi": [
+        "export function f() {}",
+        "module function f() {}",
+        "public function f() {}",
+        "import function f() {}"
+      ],
+      "poprawna": 0,
+      "kategoria": "moduły"
+    },
+    {
+      "id": 17,
+      "tresc": "Jak zaimportować wyłącznie typ, tak aby import zniknął po kompilacji?",
+      "odpowiedzi": [
+        "import only { T } from \"./x\"",
+        "using { T } from \"./x\"",
+        "import type { T } from \"./x\"",
+        "typeof import { T }"
+      ],
+      "poprawna": 2,
+      "kategoria": "moduły"
+    },
+    {
+      "id": 18,
+      "tresc": "Ile eksportów domyślnych (export default) może mieć jeden moduł?",
+      "odpowiedzi": [
+        "Dowolnie wiele",
+        "Jeden",
+        "Dwa",
+        "Żadnego"
+      ],
+      "poprawna": 1,
+      "kategoria": "moduły"
+    },
+    {
+      "id": 19,
+      "tresc": "Który zapis poprawnie określa typ zwracany funkcji?",
+      "odpowiedzi": [
+        "function f(a: number) => number {}",
+        "function number f(a: number) {}",
+        "function f(a: number) -> number {}",
+        "function f(a: number): number {}"
+      ],
+      "poprawna": 3,
+      "kategoria": "funkcje"
+    },
+    {
+      "id": 20,
+      "tresc": "Który zapis przedstawia parametr resztowy?",
+      "odpowiedzi": [
+        "function f(...liczby: number[])",
+        "function f(liczby...: number[])",
+        "function f(*liczby: number[])",
+        "function f(&liczby: number[])"
+      ],
+      "poprawna": 0,
+      "kategoria": "funkcje"
+    },
+    {
+      "id": 21,
+      "tresc": "Jak zapisać parametr opcjonalny funkcji?",
+      "odpowiedzi": [
+        "f(a: number?)",
+        "f(?a: number)",
+        "f(a?: number)",
+        "f(a = ?number)"
+      ],
+      "poprawna": 2,
+      "kategoria": "funkcje"
+    },
+    {
+      "id": 22,
+      "tresc": "Co oznacza T w deklaracji function id<T>(x: T): T?",
+      "odpowiedzi": [
+        "Stały typ o nazwie T",
+        "Parametr typu ustalany przy wywołaniu",
+        "Typ tablicowy",
+        "Słowo zastrzeżone języka"
+      ],
+      "poprawna": 1,
+      "kategoria": "generyki"
+    },
+    {
+      "id": 23,
+      "tresc": "Jak ograniczyć parametr generyczny T do typów mających pole id?",
+      "odpowiedzi": [
+        "<T implements { id: number }>",
+        "<T: { id: number }>",
+        "<T as { id: number }>",
+        "<T extends { id: number }>"
+      ],
+      "poprawna": 3,
+      "kategoria": "generyki"
+    },
+    {
+      "id": 24,
+      "tresc": "Jak zapisać typ będący liczbą albo napisem?",
+      "odpowiedzi": [
+        "number & string",
+        "number | string",
+        "number || string",
+        "number, string"
+      ],
+      "poprawna": 1,
+      "kategoria": "typy"
+    },
+    {
+      "id": 25,
+      "tresc": "Co oznacza typ A & B (przecięcie)?",
+      "odpowiedzi": [
+        "Typ A lub typ B",
+        "Różnicę typów A i B",
+        "Typ mający pola zarówno A, jak i B",
+        "Tablicę elementów A i B"
+      ],
+      "poprawna": 2,
+      "kategoria": "typy"
+    },
+    {
+      "id": 26,
+      "tresc": "Czym jest typ \"gora\" | \"dol\"?",
+      "odpowiedzi": [
+        "Unią typów literałowych",
+        "Enumem",
+        "Krotką",
+        "Typem generycznym"
+      ],
+      "poprawna": 0,
+      "kategoria": "typy"
+    },
+    {
+      "id": 27,
+      "tresc": "Który operator pozwala zawęzić typ prosty (np. string/number) w instrukcji if?",
+      "odpowiedzi": [
+        "typeof",
+        "sizeof",
+        "typename",
+        "kindof"
+      ],
+      "poprawna": 0,
+      "kategoria": "typy"
+    },
+    {
+      "id": 28,
+      "tresc": "Jak zapisać asercję typu w TypeScript?",
+      "odpowiedzi": [
+        "x is string",
+        "x as string",
+        "x to string",
+        "x cast string"
+      ],
+      "poprawna": 1,
+      "kategoria": "typy"
+    },
+    {
+      "id": 29,
+      "tresc": "Która sygnatura oznacza funkcję-strażnika typu (type guard)?",
+      "odpowiedzi": [
+        "(x: unknown): typeof string",
+        "(x: unknown): x as string",
+        "(x: unknown): x is string",
+        "(x: unknown): string?"
+      ],
+      "poprawna": 2,
+      "kategoria": "typy"
+    },
+    {
+      "id": 30,
+      "tresc": "Która opcja tsconfig.json określa katalog, do którego trafią skompilowane pliki .js?",
+      "odpowiedzi": [
+        "rootDir",
+        "outDir",
+        "target",
+        "include"
+      ],
+      "poprawna": 1,
+      "kategoria": "konfiguracja"
+    }
+  ]
+}
