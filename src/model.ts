@@ -34,6 +34,7 @@ export interface Odpowiedz {
 export interface StanSesji {
     quizId: string;
     kolejnoscPytan: number[];
+    kolejnoscOdpowiedzi?: number[][];
     odpowiedzi: Odpowiedz[];
     aktualnePytanie: number;
     dataRozpoczecia: string;
