@@ -1,5 +1,91 @@
 body {
-  font-family: system-ui, sans-serif;
-  margin: 0;
-  padding: 2rem;
+    font-family: system-ui, -apple-system, sans-serif;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f9f9f9;
+    color: #333;
 }
+
+#main-header {
+    text-align: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #ccc;
+}
+
+/* Przyciski */
+button {
+    padding: 10px 15px;
+    margin: 5px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    border-radius: 5px;
+    font-size: 16px;
+}
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    background-color: #eee;
+}
+button.answer-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin: 8px 0;
+}
+button.answer-btn.selected {
+    background-color: #e3f2fd;
+    border-color: #2196f3;
+}
+button.answer-btn.correct {
+    background-color: #c8e6c9;
+    border-color: #4caf50;
+    font-weight: bold;
+}
+button.answer-btn.incorrect {
+    background-color: #ffcdd2;
+    border-color: #f44336;
+}
+
+/* Statystyki */
+.stats-panel {
+    background: #fff;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    border: 1px solid #ddd;
+}
+
+/* Wykres */
+.chart-container {
+    display: flex;
+    align-items: flex-end;
+    height: 150px;
+    gap: 20px;
+    margin-top: 20px;
+    padding: 10px;
+    border-bottom: 2px solid #333;
+}
+.chart-bar-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+.chart-bar {
+    width: 100%;
+    transition: height 0.5s;
+    border-radius: 3px 3px 0 0;
+}
+
+/* Inne */
+.question-text { font-size: 1.2em; font-weight: bold; margin-bottom: 20px; }
+.message { font-weight: bold; margin-top: 10px; }
+.correct-msg { color: green; }
+.incorrect-msg { color: red; }
+.wrong-question-item { border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; border-radius: 5px; background: #fff; }
