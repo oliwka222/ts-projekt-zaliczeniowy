@@ -1,14 +1,96 @@
+import type { Quiz, StanSesji, WynikSesji } from "./model"; 
+import quizData from "./quizy.json";
+import { isQuiz } from "./walidatorDanych";
+import * as Logic from "./Quiz";
+import { Timer } from "./timer";
+import { renderStartView } from "./renderers/StartView";
+import { renderQuestionView } from "./renderers/QuestionView";
+import { renderSummaryView } from "./renderers/SummaryView";
 
-// const app = document.getElementById('app');
-// if (!(app instanceof HTMLElement)) {
-//   throw new Error('Brak elementu #app w index.html');
-// }
-//
-// app.textContent = 'Quiz wiedzy — szkielet gotowy.';
+const app = document.getElementById("app") as HTMLElement;
+const headerTitle = document.getElementById("quiz-title") as HTMLElement;
+const headerDesc = document.getElementById("quiz-description") as HTMLElement;
 
-import { Quiz, Pytanie, Ustawienia } from "./model";
-import {rozpocznijSesje, wznowSesje, zakonczSesje} from "./lokalnaSesja";
-import daneQuizu from "./quizy.json";
+let quiz: Quiz;
+let sesja: StanSesji | null = null;
+const timer = new Timer();
 
-const quiz: Quiz = daneQuizu;
+function init() {
+    if (!isQuiz(quizData)) {
+        app.textContent = "Błąd: Niepoprawna struktura danych JSON.";
+        return;
+    }
+    quiz = quizData;
+    headerTitle.textContent = quiz.tytul;
+    headerDesc.textContent = quiz.opis;
+    
+    pokazStart();
+}
 
+function pokazStart() {
+    timer.stop();
+    renderStartView(app, quiz, 
+        (wybraneKategorie) => {
+            let przefiltrowanyQuiz = { ...quiz };
+            if (wybraneKategorie.length > 0) {
+                przefiltrowanyQuiz.pytania = quiz.pytania.filter(p => p.kategoria && wybraneKategorie.includes(p.kategoria));
+            }
+            sesja = Logic.startQuiz(przefiltrowanyQuiz);
+            pokazPytanie();
+        },
+        () => {
+            sesja = Logic.wznowQuiz(quiz);
+            pokazPytanie();
+        }
+    );
+}
+
+function pokazPytanie() {
+    if (!sesja) return;
+    timer.stop();
+
+    const odswiezWidok = () => {
+        if (!sesja) return;
+        const pytanie = Logic.pobierzPytanie(quiz, sesja);
+        const czas = quiz.ustawienia.limitCzasuSek ? Logic.pozostalyCzas(quiz, sesja) : Infinity;
+        
+        if (czas <= 0 && !sesja.odpowiedzi.find(o => o.pytanieId === pytanie.id)?.isZatwierdzona) {
+            Logic.sprawdzLimitCzasu(quiz, sesja);
+            odswiezWidok();
+            return;
+        }
+
+        renderQuestionView(
+            app, quiz, pytanie, sesja, czas,
+            (idx) => Logic.wybierzOdpowiedz(quiz, sesja!, idx),
+            () => { 
+                const czyPoprawna = Logic.zatwierdzOdpowiedz(quiz, sesja!);
+                odswiezWidok(); 
+            },
+            () => { Logic.poprzedniePytanie(quiz, sesja!); odswiezWidok(); },
+            () => { Logic.nastepnePytanie(quiz, sesja!); odswiezWidok(); },
+            () => { 
+                try {
+                    const wynik = Logic.zakonczQuiz(quiz, sesja!);
+                    pokazPodsumowanie(wynik);
+                } catch (e) { alert(e); }
+            }
+        );
+    };
+
+    odswiezWidok();
+
+    if (quiz.ustawienia.limitCzasuSek) {
+        timer.start(() => odswiezWidok());
+    }
+}
+
+function pokazPodsumowanie(wynik: WynikSesji) {
+    timer.stop();
+    renderSummaryView(app, quiz, wynik, () => {
+        sesja = null;
+        pokazStart();
+    });
+}
+
+init();
