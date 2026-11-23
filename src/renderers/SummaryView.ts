@@ -1,4 +1,5 @@
 import type { Quiz, WynikSesji } from "../models/models";
+import { eksportujWynikDoJSON } from "../storage/lokalnaSesja"
 
 export function renderSummaryView(
     app: HTMLElement,
@@ -99,10 +100,24 @@ export function renderSummaryView(
     btnReturn.style.marginTop = "20px";
     btnReturn.addEventListener("click", onReturn);
 
+    const btnExport = document.createElement("button");
+    btnExport.textContent = "Eksportuj wynik do JSON";
+    btnExport.style.marginTop = "10px";
+
+    btnExport.addEventListener("click", () => {
+        try {
+            eksportujWynikDoJSON(quiz.id);
+        } catch (e) {
+            alert("Nie udało się wyeksportować wyniku.");
+        }
+    });
+
+
     app.appendChild(header);
     app.appendChild(status);
     app.appendChild(statsDiv);
     app.appendChild(chartContainer);
     app.appendChild(wrongListDiv);
     app.appendChild(btnReturn);
+    app.appendChild(btnExport);
 }
