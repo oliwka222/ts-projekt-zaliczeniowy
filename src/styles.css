@@ -1,91 +1,192 @@
+:root {
+    --primary: #c2185b;      
+    --primary-hover: #ad1457;
+    --primary-light: #fce4ec;
+    --bg-color: #fcf8f9;  
+    --text-main: #333333;
+    --text-muted: #666666;
+    --card-bg: #ffffff;
+    --success: #4caf50;
+    --error: #e53935;
+    --border-radius: 12px;
+    --shadow: 0 4px 15px rgba(194, 24, 91, 0.08);
+}
+
 body {
-    font-family: system-ui, -apple-system, sans-serif;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     max-width: 800px;
     margin: 0 auto;
     padding: 20px;
-    background-color: #f9f9f9;
-    color: #333;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
 }
 
+/* Nagłówek */
 #main-header {
     text-align: center;
-    margin-bottom: 20px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid #ccc;
+    margin-bottom: 30px;
+    padding: 30px 20px;
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    border-top: 5px solid var(--primary);
+}
+#main-header h1 {
+    margin: 0 0 10px 0;
+    color: var(--primary);
+    font-size: 2.2em;
+    letter-spacing: -0.5px;
+}
+#main-header p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 1.1em;
 }
 
 /* Przyciski */
 button {
-    padding: 10px 15px;
+    padding: 12px 24px;
     margin: 5px;
     cursor: pointer;
-    border: 1px solid #ccc;
-    background-color: #fff;
-    border-radius: 5px;
+    border: 2px solid transparent;
+    background-color: var(--primary-light);
+    color: var(--primary);
+    border-radius: 8px;
     font-size: 16px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+button:hover:not(:disabled) {
+    background-color: var(--primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(194, 24, 91, 0.2);
 }
 button:disabled {
     cursor: not-allowed;
     opacity: 0.5;
-    background-color: #eee;
+    background-color: #f0f0f0;
+    color: #999;
+    border-color: #e0e0e0;
 }
+
+/* Przyciski odpowiedzi */
 button.answer-btn {
     display: block;
     width: 100%;
     text-align: left;
-    margin: 8px 0;
+    margin: 12px 0;
+    background-color: white;
+    border: 2px solid #eee;
+    color: var(--text-main);
+    padding: 15px 20px;
+}
+button.answer-btn:hover:not(:disabled) {
+    background-color: var(--primary-light);
+    border-color: var(--primary-light);
+    color: var(--text-main);
+    transform: translateX(5px);
+    box-shadow: none;
 }
 button.answer-btn.selected {
-    background-color: #e3f2fd;
-    border-color: #2196f3;
+    background-color: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+    font-weight: bold;
+    transform: translateX(5px);
 }
 button.answer-btn.correct {
-    background-color: #c8e6c9;
-    border-color: #4caf50;
+    background-color: #e8f5e9;
+    border-color: var(--success);
+    color: var(--success);
     font-weight: bold;
 }
 button.answer-btn.incorrect {
-    background-color: #ffcdd2;
-    border-color: #f44336;
+    background-color: #ffebee;
+    border-color: var(--error);
+    color: var(--error);
+    text-decoration: line-through;
 }
 
-/* Statystyki */
-.stats-panel {
-    background: #fff;
-    padding: 15px;
-    border-radius: 5px;
+/* Karty i panele */
+.stats-panel, .stats-card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: var(--border-radius);
     margin-bottom: 20px;
+    box-shadow: var(--shadow);
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    border: 1px solid #ddd;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    border-left: 4px solid var(--primary);
 }
 
-/* Wykres */
+.question-text { 
+    font-size: 1.3em; 
+    font-weight: 600; 
+    margin: 25px 0; 
+    color: var(--text-main);
+}
+
+.message { 
+    font-weight: bold; 
+    margin-top: 15px; 
+    padding: 15px; 
+    border-radius: 8px;
+    text-align: center;
+}
+.correct-msg { color: var(--success); background: #e8f5e9; }
+.incorrect-msg { color: var(--error); background: #ffebee; }
+
 .chart-container {
     display: flex;
     align-items: flex-end;
-    height: 150px;
-    gap: 20px;
-    margin-top: 20px;
-    padding: 10px;
-    border-bottom: 2px solid #333;
+    justify-content: space-around;
+    height: 200px;
+    gap: 30px;
+    margin: 30px 0;
+    padding: 20px 20px 0 20px;
+    border-bottom: 2px solid #e0e0e0;
+    background: var(--card-bg);
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+    box-shadow: var(--shadow);
 }
+
 .chart-bar-wrapper {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: flex-end;
     flex: 1;
-}
-.chart-bar {
-    width: 100%;
-    transition: height 0.5s;
-    border-radius: 3px 3px 0 0;
+    height: 100%; 
+    position: relative;
 }
 
-/* Inne */
-.question-text { font-size: 1.2em; font-weight: bold; margin-bottom: 20px; }
-.message { font-weight: bold; margin-top: 10px; }
-.correct-msg { color: green; }
-.incorrect-msg { color: red; }
-.wrong-question-item { border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; border-radius: 5px; background: #fff; }
+.chart-bar {
+    width: 60%;
+    border-radius: 6px 6px 0 0;
+    transition: height 1s cubic-bezier(0.4, 0, 0.2, 1);
+    min-height: 5px;
+}
+
+.chart-bar-wrapper span {
+    position: absolute;
+    bottom: -25px; 
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+/* Lista błędów */
+.wrong-question-item { 
+    border: 1px solid #f0f0f0; 
+    padding: 20px; 
+    margin-bottom: 15px; 
+    border-radius: var(--border-radius); 
+    background: var(--card-bg);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    border-left: 4px solid var(--error);
+}
+.wrong-question-item p { margin: 8px 0; }
