@@ -1,4 +1,4 @@
-import type { Pytanie, StanSesji, Quiz } from "../model";
+import type { Pytanie, StanSesji, Quiz } from "../models/models";
 
 export function renderQuestionView(
     app: HTMLElement,

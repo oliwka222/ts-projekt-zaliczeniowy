@@ -1,4 +1,4 @@
-import type { Quiz,Pytanie,Ustawienia } from "./model";
+import type { Quiz,Pytanie,Ustawienia } from "../models/models";
 
 function isPytanie(dane: unknown): dane is Pytanie {
 

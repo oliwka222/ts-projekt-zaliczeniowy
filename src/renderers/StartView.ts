@@ -1,4 +1,4 @@
-import type { Quiz, HistoriaSesji } from "../model";
+import type { Quiz, HistoriaSesji } from "../models/models";
 
 export function renderStartView(
     app: HTMLElement,

@@ -1,6 +1,6 @@
-import type { Quiz, StanSesji, WynikSesji } from "./model"; 
-import quizData from "./quizy.json";
-import { isQuiz } from "./walidatorDanych";
+import type { Quiz, StanSesji, WynikSesji } from "./models/models";
+import quizData from "./data/quizy.json";
+import { isQuiz } from "./logic/walidatorDanych";
 import * as Logic from "./Quiz";
 import { Timer } from "./timer";
 import { renderStartView } from "./renderers/StartView";

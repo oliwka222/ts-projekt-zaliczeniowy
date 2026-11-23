@@ -1,4 +1,4 @@
-import type { Quiz, WynikSesji } from "../model";
+import type { Quiz, WynikSesji } from "../models/models";
 
 export function renderSummaryView(
     app: HTMLElement,

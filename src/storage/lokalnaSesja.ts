@@ -1,5 +1,5 @@
 
-import {Quiz, StanSesji, Odpowiedz, WynikSesji, HistoriaSesji} from "./model";
+import {Quiz, StanSesji, Odpowiedz, WynikSesji, HistoriaSesji} from "../models/models";
 
 
 
