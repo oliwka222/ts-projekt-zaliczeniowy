@@ -34,7 +34,7 @@ function isUstawienia(dane: unknown): dane is Ustawienia {
             ustawienia.limitCzasuSek <= 0)) || ustawienia.progZaliczenia > 100 || ustawienia.progZaliczenia < 0 || typeof ustawienia.progZaliczenia !== "number" || typeof ustawienia.losujOdpowiedzi !== "boolean" || typeof ustawienia.losujPytania !== "boolean");
 }
 
-function isQuiz(dane: unknown): dane is Quiz {
+export function isQuiz(dane: unknown): dane is Quiz {
 
     if (typeof dane !== "object" || dane === null) {
         return false;
