@@ -27,13 +27,32 @@ export function renderQuestionView(
         }
     });
 
+    const odpowiedzSesji = sesja.odpowiedzi.find(o => o.pytanieId === pytanie.id);
+    const isZatwierdzona = odpowiedzSesji?.isZatwierdzona ?? false;
+
+    let statusText = "—";
+    let statusColor = "#999";
+    if (isZatwierdzona && odpowiedzSesji) {
+        if (odpowiedzSesji.wybranaOdpowiedz === null) {
+            statusText = "Brak czasu";
+            statusColor = "#fb8c00";
+        } else if (odpowiedzSesji.wybranaOdpowiedz === pytanie.poprawna) {
+            statusText = "Dobrze!";
+            statusColor = "#43a047";
+        } else {
+            statusText = "Niestety";
+            statusColor = "#e53935";
+        }
+    }
+
     const limitStr = quiz.ustawienia.limitCzasuSek ? ` / 0:${quiz.ustawienia.limitCzasuSek.toString().padStart(2, '0')}` : "";
     statDiv.innerHTML = `
-        <div>Pytanie: <b>${sesja.aktualnePytanie + 1}/${quiz.pytania.length}</b></div>
-        <div>Czas pytania: <b>0:${Math.max(0, pozostalyCzas).toString().padStart(2, '0')}${limitStr}</b></div>
-        <div>Poprawne: <b style="color:green">${poprawne}</b></div>
-        <div>Błędne: <b style="color:red">${bledne}</b></div>
-        <div>Bez odp.: <b style="color:gray">${brak}</b></div>
+        <div>Pytanie<b>${sesja.aktualnePytanie + 1}/${quiz.pytania.length}</b></div>
+        <div>Czas<b>0:${Math.max(0, pozostalyCzas).toString().padStart(2, '0')}${limitStr}</b></div>
+        <div>Poprawne<b style="color:#43a047">${poprawne}</b></div>
+        <div>Błędne<b style="color:#e53935">${bledne}</b></div>
+        <div>Bez odp.<b style="color:#888">${brak}</b></div>
+        <div>Status<b style="color:${statusColor}">${statusText}</b></div>
     `;
 
     const qText = document.createElement("div");
@@ -41,16 +60,15 @@ export function renderQuestionView(
     qText.textContent = pytanie.tresc;
 
     const answersDiv = document.createElement("div");
-    const odpowiedzSesji = sesja.odpowiedzi.find(o => o.pytanieId === pytanie.id);
-    const isZatwierdzona = odpowiedzSesji?.isZatwierdzona ?? false;
+    answersDiv.className = "answers-container";
 
     pytanie.odpowiedzi.forEach((tekst, idx) => {
         const btn = document.createElement("button");
         btn.className = "answer-btn";
-        btn.textContent = tekst; // textContent!
+        btn.textContent = tekst;
 
         if (isZatwierdzona) {
-            btn.disabled = true; // Blokada po zatwierdzeniu
+            btn.disabled = true;
             if (idx === pytanie.poprawna) {
                 btn.classList.add("correct");
             } else if (idx === odpowiedzSesji?.wybranaOdpowiedz) {
@@ -67,22 +85,6 @@ export function renderQuestionView(
         }
         answersDiv.appendChild(btn);
     });
-
-    if (isZatwierdzona && odpowiedzSesji) {
-        const msg = document.createElement("p");
-        msg.className = "message";
-        if (odpowiedzSesji.wybranaOdpowiedz === null) {
-            msg.textContent = "Czas minął - brak odpowiedzi.";
-            msg.classList.add("incorrect-msg");
-        } else if (odpowiedzSesji.wybranaOdpowiedz === pytanie.poprawna) {
-            msg.textContent = "Dobrze!";
-            msg.classList.add("correct-msg");
-        } else {
-            msg.textContent = "Niestety...";
-            msg.classList.add("incorrect-msg");
-        }
-        app.appendChild(msg);
-    }
 
     const btnZatwierdz = document.createElement("button");
     btnZatwierdz.textContent = "Zatwierdź";
@@ -109,7 +111,7 @@ export function renderQuestionView(
     app.appendChild(answersDiv);
     
     const navDiv = document.createElement("div");
-    navDiv.style.marginTop = "20px";
+    navDiv.className = "nav-container";
     navDiv.appendChild(btnPrev);
     navDiv.appendChild(btnZatwierdz);
     navDiv.appendChild(btnNext);
