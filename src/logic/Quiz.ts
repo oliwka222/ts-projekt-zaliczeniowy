@@ -1,3 +1,4 @@
+
 import type {
     Quiz,
     StanSesji,
@@ -8,9 +9,15 @@ import type {
 import {
     rozpocznijSesje,
     wznowSesje,
-    zakonczSesje,
-    zapiszSesje
+    zakonczSesje
 } from "../storage/lokalnaSesja";
+
+function zapiszSesje(sesja: StanSesji): void {
+    localStorage.setItem(
+        `sesja_${sesja.quizId}`,
+        JSON.stringify(sesja)
+    );
+}
 
 function losuj(tablica: number[]): number[] {
     const wynik = [...tablica];
@@ -23,13 +30,33 @@ function losuj(tablica: number[]): number[] {
     return wynik;
 }
 
+function pobierzOdpowiedz(
+    quiz: Quiz,
+    sesja: StanSesji
+) {
+    const indeks = sesja.kolejnoscPytan[sesja.aktualnePytanie];
+    const pytanie = quiz.pytania[indeks];
+
+    if (!pytanie) {
+        throw new Error("Nie znaleziono pytania.");
+    }
+
+    const odpowiedz = sesja.odpowiedzi.find(
+        element => element.pytanieId === pytanie.id
+    );
+
+    if (!odpowiedz) {
+        throw new Error("Nie znaleziono odpowiedzi.");
+    }
+
+    return odpowiedz;
+}
+
 export function startQuiz(quiz: Quiz): StanSesji {
     const sesja = rozpocznijSesje(quiz);
 
     if (quiz.ustawienia.losujPytania) {
-        sesja.kolejnoscPytan = losuj(
-            sesja.kolejnoscPytan
-        );
+        sesja.kolejnoscPytan = losuj(sesja.kolejnoscPytan);
     }
 
     sesja.kolejnoscOdpowiedzi = quiz.pytania.map(pytanie => {
@@ -49,6 +76,19 @@ export function startQuiz(quiz: Quiz): StanSesji {
 
 export function wznowQuiz(quiz: Quiz): StanSesji {
     const sesja = wznowSesje(quiz.id);
+
+    if (sesja.quizId !== quiz.id) {
+        throw new Error("Zapisana sesja nie pasuje do quizu.");
+    }
+
+    if (
+        sesja.odpowiedzi.length !== quiz.pytania.length ||
+        sesja.kolejnoscPytan.length !== quiz.pytania.length ||
+        sesja.aktualnePytanie < 0 ||
+        sesja.aktualnePytanie >= sesja.kolejnoscPytan.length
+    ) {
+        throw new Error("Zapisana sesja jest nieprawidłowa.");
+    }
 
     if (!sesja.kolejnoscOdpowiedzi) {
         sesja.kolejnoscOdpowiedzi = quiz.pytania.map(
@@ -90,31 +130,6 @@ export function pobierzPytanie(
         ),
         poprawna: kolejnosc.indexOf(pytanie.poprawna)
     };
-}
-
-function pobierzOdpowiedz(
-    quiz: Quiz,
-    sesja: StanSesji
-) {
-    const indeks = sesja.kolejnoscPytan[
-        sesja.aktualnePytanie
-    ];
-
-    const pytanie = quiz.pytania[indeks];
-
-    if (!pytanie) {
-        throw new Error("Nie znaleziono pytania.");
-    }
-
-    const odpowiedz = sesja.odpowiedzi.find(
-        o => o.pytanieId === pytanie.id
-    );
-
-    if (!odpowiedz) {
-        throw new Error("Nie znaleziono odpowiedzi.");
-    }
-
-    return odpowiedz;
 }
 
 export function pozostalyCzas(
@@ -352,7 +367,7 @@ export function utworzQuizBlednych(
 ): Quiz {
     const bledne = quiz.pytania.filter(pytanie => {
         const odpowiedz = wynik.odpowiedzi.find(
-            o => o.pytanieId === pytanie.id
+            element => element.pytanieId === pytanie.id
         );
 
         return odpowiedz !== undefined &&
