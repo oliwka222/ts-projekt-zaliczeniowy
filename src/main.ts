@@ -20,6 +20,7 @@ const headerDesc = document.getElementById("quiz-description") as HTMLElement;
 let quiz: Quiz;
 let oryginalnePytania: Quiz["pytania"] = [];
 let sesja: StanSesji | null = null;
+let quizBazowy: Quiz;
 
 const timer = new Timer();
 
@@ -35,6 +36,10 @@ function init(): void {
     }
 
     quiz = quizData;
+    quizBazowy = {
+        ...quizData,
+        pytania: [...quizData.pytania]
+    };
     oryginalnePytania = [...quiz.pytania];
 
     headerTitle.textContent = quiz.tytul;
@@ -211,7 +216,30 @@ function pokazPodsumowanie(wynik: WynikSesji): void {
         wynik,
         () => {
             sesja = null;
+            quiz = {
+                ...quizBazowy,
+                pytania: [...quizBazowy.pytania]
+            };
+            oryginalnePytania = [...quiz.pytania];
+            headerTitle.textContent = quiz.tytul;
+            headerDesc.textContent = quiz.opis;
             pokazStart();
+        },
+        () => {
+            const quizPowtorki = Logic.utworzQuizBlednych(quiz, wynik);
+
+            if (quizPowtorki.pytania.length === 0) {
+                alert("Brak błędnych lub pustych odpowiedzi do powtórzenia.");
+                return;
+            }
+
+            sesja = null;
+            quiz = quizPowtorki;
+            oryginalnePytania = [...quizPowtorki.pytania];
+            headerTitle.textContent = quiz.tytul;
+            headerDesc.textContent = quiz.opis;
+            sesja = Logic.startQuiz(quiz);
+            pokazPytanie();
         }
     );
 }

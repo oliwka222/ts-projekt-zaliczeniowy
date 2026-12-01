@@ -5,7 +5,8 @@ export function renderSummaryView(
     app: HTMLElement,
     quiz: Quiz,
     wynik: WynikSesji,
-    onReturn: () => void
+    onReturn: () => void,
+    onRepeat: () => void
 ): void {
     app.innerHTML = "";
 
@@ -129,6 +130,11 @@ export function renderSummaryView(
     btnReturn.textContent = "Powrót do startu";
     btnReturn.addEventListener("click", onReturn);
 
+    const btnRepeat = document.createElement("button");
+    btnRepeat.textContent = "Powtórz błędne";
+    btnRepeat.disabled = bledne + brak === 0;
+    btnRepeat.addEventListener("click", onRepeat);
+
     const btnExport = document.createElement("button");
     btnExport.textContent = "Eksportuj do JSON";
     btnExport.addEventListener("click", () => {
@@ -140,6 +146,7 @@ export function renderSummaryView(
     });
 
     btnContainer.appendChild(btnReturn);
+    btnContainer.appendChild(btnRepeat);
     btnContainer.appendChild(btnExport);
 
     app.appendChild(header);
