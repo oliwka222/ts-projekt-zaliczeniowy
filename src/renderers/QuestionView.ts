@@ -81,9 +81,14 @@ export function renderQuestionView(
     const minuty = Math.floor(Math.max(0, pozostalyCzas) / 60);
     const sekundy = Math.floor(Math.max(0, pozostalyCzas) % 60);
 
+    const czasText = limitCzasu === undefined
+        ? "Brak limitu"
+        : `${minuty}:${sekundy.toString().padStart(2, "0")}${limitStr}`;
+
+
     statDiv.innerHTML = `
         <div>Pytanie <b>${sesja.aktualnePytanie + 1}/${quiz.pytania.length}</b></div>
-        <div>Czas <b>${minuty}:${sekundy.toString().padStart(2, "0")}${limitStr}</b></div>
+        <div>Czas <b>${czasText}</b></div>
         <div>Poprawne <b style="color:#43a047">${poprawne}</b></div>
         <div>Błędne <b style="color:#e53935">${bledne}</b></div>
         <div>Bez odp. <b style="color:#888">${brak}</b></div>

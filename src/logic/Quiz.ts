@@ -8,16 +8,12 @@ import type {
 
 import {
     rozpocznijSesje,
+    zapiszSesje,
     wznowSesje,
     zakonczSesje
 } from "../storage/lokalnaSesja";
 
-function zapiszSesje(sesja: StanSesji): void {
-    localStorage.setItem(
-        `sesja_${sesja.quizId}`,
-        JSON.stringify(sesja)
-    );
-}
+
 
 function losuj(tablica: number[]): number[] {
     const wynik = [...tablica];
@@ -131,6 +127,8 @@ export function pobierzPytanie(
         poprawna: kolejnosc.indexOf(pytanie.poprawna)
     };
 }
+
+
 
 export function pozostalyCzas(
     quiz: Quiz,

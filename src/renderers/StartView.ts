@@ -3,7 +3,7 @@ import type { Quiz, HistoriaSesji } from "../models/models";
 export function renderStartView(
     app: HTMLElement,
     quiz: Quiz,
-    onStart: (wybraneKategorie: string[]) => void,
+    onStart: (wybraneKategorie: string[], losuj: boolean) => void,
     onContinue: () => void
 ): void {
     app.innerHTML = "";
@@ -47,17 +47,36 @@ export function renderStartView(
         });
     }
 
+
+    const losowanieDiv = document.createElement("div");
+    losowanieDiv.style.margin = "20px 0";
+
+    const h3Losowanie = document.createElement("h3");
+    h3Losowanie.textContent = "Losowanie:";
+    losowanieDiv.appendChild(h3Losowanie);
+
+    const labelLosuj = document.createElement("label");
+    const cbLosuj = document.createElement("input");
+    cbLosuj.type = "checkbox";
+    cbLosuj.checked = true;
+    labelLosuj.appendChild(cbLosuj);
+    labelLosuj.appendChild(document.createTextNode(" Losuj pytania i odpowiedzi"));
+    losowanieDiv.appendChild(labelLosuj);
+
+
     const btnStart = document.createElement("button");
     btnStart.textContent = "Rozpocznij quiz";
     btnStart.addEventListener("click", () => {
         const zaznaczone = Array.from(filtryDiv.querySelectorAll<HTMLInputElement>('input[type="checkbox"]'))
             .filter(cb => cb.checked)
             .map(cb => cb.value);
-        onStart(zaznaczone);
+        onStart(zaznaczone,cbLosuj.checked);
     });
 
     app.appendChild(infoDiv);
     app.appendChild(filtryDiv);
+    app.appendChild(losowanieDiv);
+
     app.appendChild(btnStart);
 
     if (localStorage.getItem(`sesja_${quiz.id}`)) {

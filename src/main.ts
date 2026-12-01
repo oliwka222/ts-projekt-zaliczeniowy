@@ -5,10 +5,10 @@ import type {
     WynikSesji
 } from "./models/models";
 
-import quizData from "./quizy.json";
+import quizData from "./data/quizy.json";
 import { isQuiz } from "./logic/walidatorDanych";
-import * as Logic from "./Quiz";
-import { Timer } from "./timer";
+import * as Logic from "./logic/Quiz";
+import { Timer } from "./logic/timer";
 import { renderStartView } from "./renderers/StartView";
 import { renderQuestionView } from "./renderers/QuestionView";
 import { renderSummaryView } from "./renderers/SummaryView";
@@ -55,7 +55,7 @@ function pokazStart(): void {
     renderStartView(
         app,
         quiz,
-        wybraneKategorie => {
+        (wybraneKategorie,losuj) => {
             let przefiltrowane = [...oryginalnePytania];
 
             if (wybraneKategorie.length > 0) {
@@ -70,6 +70,14 @@ function pokazStart(): void {
                 alert("Wybierz przynajmniej jedną kategorię.");
                 return;
             }
+
+
+            quiz.pytania = przefiltrowane;
+            quiz.ustawienia = {
+                ...quiz.ustawienia,
+                losujPytania: losuj,
+                losujOdpowiedzi: losuj
+            };
 
             quiz.pytania = przefiltrowane;
             sesja = Logic.startQuiz(quiz);

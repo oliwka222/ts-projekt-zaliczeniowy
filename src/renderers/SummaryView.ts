@@ -35,6 +35,7 @@ export function renderSummaryView(
     });
 
     const avgTime = (wynik.lacznyCzasSek / quiz.pytania.length).toFixed(1);
+    const totalTime = wynik.lacznyCzasSek;
 
     const statsDiv = document.createElement("div");
     statsDiv.className = "stats-card";
@@ -55,6 +56,13 @@ export function renderSummaryView(
             <div style="font-size: 12px; color: #666;">ŚREDNI CZAS</div>
             <div style="font-size: 20px; font-weight: bold; color: #c2185b;">${avgTime}s</div>
         </div>
+         
+        
+            <div style="text-align:center;">
+            <div style="font-size: 12px; color: #666;">ŁĄCZNY CZAS</div>
+            <div style="font-size: 20px; font-weight: bold; color: #c2185b;">${totalTime}s</div>
+        </div>
+        
     `;
 
     const chartContainer = document.createElement("div");

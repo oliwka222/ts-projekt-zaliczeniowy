@@ -27,6 +27,13 @@ export function rozpocznijSesje(quiz: Quiz): StanSesji {
     return sesja;
 }
 
+export function zapiszSesje(sesja: StanSesji): void {
+    localStorage.setItem(
+        `sesja_${sesja.quizId}`,
+        JSON.stringify(sesja)
+    );
+}
+
 
 export function wznowSesje(quizId: string): StanSesji {
     const klucz = `sesja_${quizId}`;
@@ -43,10 +50,6 @@ export function wznowSesje(quizId: string): StanSesji {
     }
 }
 
-// export function zakonczSesje(quizId: string): void {
-//     const klucz = `sesja_${quizId}`;
-//     localStorage.removeItem(klucz);
-// }
 
 export function utworzWynikSesji(
     quiz: Quiz,
